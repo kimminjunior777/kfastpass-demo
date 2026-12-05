@@ -83,7 +83,9 @@ button{font:inherit;cursor:pointer}
 .grab{width:44px;height:5px;border-radius:3px;background:#D5E2F4;margin:0 auto 16px}
 .sheet h3{margin:0;font-size:19px}.sheet p{margin:4px 0 0;font-size:14px;color:var(--soft)}
 .qr{width:200px;height:200px;margin:18px auto 0;padding:10px;border-radius:16px;border:1px solid var(--line)}
-.timer{margin-top:14px;font:700 15px 'Montserrat','Noto Sans KR',sans-serif;color:var(--blue)}
+.alt{margin-top:14px;font-size:13px;color:var(--soft)}
+.pin{margin-top:4px;font:800 30px 'Montserrat',sans-serif;letter-spacing:6px;color:var(--navy)}
+.timer{margin-top:12px;font:700 15px 'Montserrat','Noto Sans KR',sans-serif;color:var(--blue)}
 .tb{height:6px;border-radius:3px;background:#E3ECFD;margin:8px auto 0;max-width:240px;overflow:hidden}.tb span{display:block;height:100%;background:var(--blue);transition:width 1s linear}
 .sheet .row{display:flex;gap:10px;margin-top:20px}
 .sheet .row button{flex:1;min-height:50px;border-radius:14px;font-weight:700}
@@ -97,7 +99,9 @@ button{font:inherit;cursor:pointer}
 <h3>QR 인증</h3>
 <p>협약 금융·통신기관 직원에게 이 화면을 보여 주세요</p>
 <svg class="qr" id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-label="시연용 인증 QR 예시"></svg>
-<div class="timer"><span id="sec">30</span>초 후 새 QR로 바뀝니다</div>
+<div class="alt">QR이 인식되지 않으면 인증코드를 불러 주세요</div>
+<div class="pin" id="pin" aria-label="6자리 인증코드">000 000</div>
+<div class="timer"><span id="sec">30</span>초 후 새 QR과 코드로 바뀝니다</div>
 <div class="tb"><span id="tb" style="width:100%"></span></div>
 <div class="row"><button class="re" id="renew">새로 받기</button><button class="cl" id="close">닫기</button></div>
 </div>
@@ -112,7 +116,8 @@ const finder=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#102A5C"
 const inF=(x,y)=>(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);
 const draw=()=>{let s=`<rect width="25" height="25" fill="#fff"/>`+finder(0,0)+finder(18,0)+finder(0,18);for(let y=0;y<25;y++)for(let x=0;x<25;x++){if(!inF(x,y)&&Math.random()>.52)s+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#102A5C"/>`}qr.innerHTML=s};
 let left=30;
-const reset=()=>{left=30;draw();secEl.textContent=left;tb.style.width='100%'};
+const pin=document.getElementById('pin');
+const reset=()=>{left=30;draw();const n=String(Math.floor(Math.random()*1e6)).padStart(6,'0');pin.textContent=n.slice(0,3)+' '+n.slice(3);secEl.textContent=left;tb.style.width='100%'};
 setInterval(()=>{left--;if(left<=0)reset();else{secEl.textContent=left;tb.style.width=(left/30*100)+'%'}},1000);
 reset();
 document.getElementById('openqr').addEventListener('click',()=>{reset();ov.classList.add('on')});
